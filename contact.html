@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | TECHNEST</title>
+  <meta name="description" content="Reach TECHNEST customer support, view our store map, and connect on social channels.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav-wrap">
+      <a href="/index.html" class="brand">TECHNEST</a>
+      <ul class="nav-menu">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="section-heading">Contact TECHNEST</h1>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+      <form class="card" id="contact-form" style="padding:1.4rem;">
+        <h3 style="margin-bottom:0.9rem;">Send a Support Message</h3>
+        <div class="field">
+          <label>Name</label>
+          <input type="text" id="msg-name" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="msg-email" required>
+        </div>
+        <div class="field">
+          <label>Topic</label>
+          <select id="msg-topic">
+            <option>GCash Payment & Order</option>
+            <option>Product Compatibility</option>
+            <option>Returns & Replacement</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea id="msg-body" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <div class="card" style="padding:1.4rem;">
+        <h3 style="margin-bottom:0.9rem;">Store Location & Socials</h3>
+        <iframe
+          title="TECHNEST Location Map"
+          src="https://www.google.com/maps?q=Tagum,Davao+del+Norte&output=embed"
+          width="100%"
+          height="240"
+          style="border:0; border-radius:8px; margin-bottom:1rem;"
+          loading="lazy">
+        </iframe>
+        <div class="socials" style="justify-content:flex-start;">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="btn btn-outline">Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+          <a href="https://m.me/" target="_blank" rel="noopener" class="btn btn-outline">Messenger</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TECHNEST. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ai-assistant.js"></script>
+</body>
+</html>
