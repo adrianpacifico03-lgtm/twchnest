@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products & Order Tracking | TECHNEST</title>
+  <meta name="description" content="Browse TECHNEST phone stands, laptop sleeves, charging cables, mousepads, and device organizers, or track your GCash order.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav-wrap">
+      <a href="/index.html" class="brand">TECHNEST</a>
+      <ul class="nav-menu">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/products.html" class="active">Products</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <button class="btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="section-heading">Tech Accessories Catalog</h1>
+
+    <div style="display:flex; gap:0.85rem; margin-bottom:2rem; flex-wrap:wrap;">
+      <input type="text" id="search-box" placeholder="Search stands, sleeves, cables..." onkeyup="applyFilters()" style="max-width:280px;">
+      <select id="category-select" onchange="applyFilters()" style="max-width:220px;">
+        <option value="All">All Categories</option>
+        <option value="Phone Stands">Phone Stands</option>
+        <option value="Laptop Sleeves">Laptop Sleeves</option>
+        <option value="Charging Cables">Charging Cables</option>
+        <option value="Mousepads">Mousepads</option>
+        <option value="Device Organizers">Device Organizers</option>
+      </select>
+    </div>
+
+    <div class="grid" id="catalog-grid"></div>
+
+    <section style="margin-top:3.5rem; max-width:520px;">
+      <h2 class="section-heading">Track Order Status</h2>
+      <form id="track-form" style="display:flex; gap:0.5rem;">
+        <input type="text" id="track-order-id" placeholder="Enter Order ID (e.g. TN-123456)" required>
+        <button type="submit" class="btn">Track</button>
+      </form>
+      <div id="track-output"></div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>TECHNEST Cart</h3>
+      <button class="btn btn-outline" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-list" id="cart-list"></div>
+    <div>
+      <p style="font-size:1.15rem; font-weight:700; margin-bottom:0.85rem;">Total: <span id="cart-total">₱0.00</span></p>
+      <form onsubmit="checkoutWithGcash(event)">
+        <div class="field"><input type="text" id="cust-name" placeholder="Full Name" required></div>
+        <div class="field"><input type="email" id="cust-email" placeholder="Email Address" required></div>
+        <div class="field"><input type="tel" id="cust-phone" placeholder="GCash Mobile Number (09XXXXXXXXX)" required></div>
+        <div class="field"><input type="text" id="cust-address" placeholder="Delivery Address" required></div>
+        <button type="submit" class="btn btn-gcash" id="gcash-pay-btn">Pay with GCash</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 TECHNEST. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ai-assistant.js"></script>
+</body>
+</html>
