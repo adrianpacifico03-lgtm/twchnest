@@ -134,12 +134,16 @@ function renderReviews() {
     grid.innerHTML = `<p style="color:var(--muted);">No reviews yet. Be the first to review TECHNEST.</p>`;
     return;
   }
-  grid.innerHTML = storeData.reviews.slice().reverse().map(r => `
-    <div class="card" style="padding:1rem;">
-      <div style="font-weight:700;">${r.name} • ${"★".repeat(Number(r.stars) || 5)}</div>
-      <p class="card-text" style="margin-top:0.4rem;">${r.comment}</p>
-    </div>
-  `).join("");
+  grid.innerHTML = storeData.reviews.map(r => {
+    const reviewer = r.author || r.name || "Verified Buyer";
+    const stars = Number(r.rating || r.stars) || 5;
+    return `
+      <div class="card" style="padding:1rem;">
+        <div style="font-weight:700;">${reviewer} • ${"★".repeat(stars)}</div>
+        <p class="card-text" style="margin-top:0.4rem;">${r.comment}</p>
+      </div>
+    `;
+  }).join("");
 }
 
 async function loadStoreData() {
@@ -194,8 +198,8 @@ async function checkoutWithGcash(e) {
       body: JSON.stringify(payload)
     });
     const result = await res.json();
-    if (!res.ok || !result.ok) {
-      throw new Error(result.error || "GCash checkout failed");
+    if (!res.ok || (!result.ok && result.status !== "success")) {
+      throw new Error(result.error || result.message || "GCash checkout failed");
     }
 
     if (result.checkoutUrl) {
@@ -203,7 +207,9 @@ async function checkoutWithGcash(e) {
       return;
     }
 
-    alert(`GCash Order Created!\nOrder ID: ${result.orderId}\nStatus: ${result.status}`);
+    const orderId = result.orderId || result.order?.orderId;
+    const status = result.status || result.order?.fulfillmentStatus || "Processing";
+    alert(`GCash Order Created!\nOrder ID: ${orderId}\nStatus: ${status}`);
     cart = [];
     saveCart();
     toggleCart();
@@ -225,10 +231,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (revForm) {
     revForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const author = document.getElementById("rev-name").value.trim();
+      const rating = Number(document.getElementById("rev-stars").value);
       const body = {
         action: "addReview",
-        name: document.getElementById("rev-name").value.trim(),
-        stars: Number(document.getElementById("rev-stars").value),
+        author,
+        name: author,
+        rating,
+        stars: rating,
         comment: document.getElementById("rev-text").value.trim()
       };
       const res = await fetch("/api/store", {
@@ -237,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(body)
       });
       const data = await res.json();
-      if (data.ok) {
+      if (data.ok || data.status === "success") {
         revForm.reset();
         loadStoreData();
       }
@@ -253,13 +263,15 @@ document.addEventListener("DOMContentLoaded", () => {
       out.innerHTML = `<p style="color:var(--muted); margin-top:0.75rem;">Checking order...</p>`;
       const res = await fetch(`/api/store?action=trackOrder&orderId=${encodeURIComponent(orderId)}`);
       const data = await res.json();
-      if (data.ok && data.order) {
+      if ((data.ok || data.status === "success") && data.order) {
+        const displayId = data.order.orderId || data.order.id;
+        const displayStatus = data.order.fulfillmentStatus || data.order.status || "Processing";
         out.innerHTML = `
           <div class="card" style="padding:1rem; margin-top:0.75rem;">
-            <div><strong>Order ID:</strong> ${data.order.id}</div>
-            <div><strong>Status:</strong> ${data.order.status}</div>
+            <div><strong>Order ID:</strong> ${displayId}</div>
+            <div><strong>Status:</strong> ${displayStatus}</div>
             <div><strong>Total:</strong> ${formatPeso(data.order.total)}</div>
-            <div><strong>Payment:</strong> ${data.order.paymentMethod || "GCash"}</div>
+            <div><strong>Payment:</strong> ${data.order.paymentStatus || data.order.paymentMethod || "GCash"}</div>
           </div>
         `;
       } else {
@@ -272,11 +284,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const subject = document.getElementById("msg-topic").value;
       const body = {
-        action: "addMessage",
+        action: "submitContact",
         name: document.getElementById("msg-name").value.trim(),
         email: document.getElementById("msg-email").value.trim(),
-        topic: document.getElementById("msg-topic").value,
+        subject,
+        topic: subject,
         message: document.getElementById("msg-body").value.trim()
       };
       const res = await fetch("/api/store", {
@@ -285,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(body)
       });
       const data = await res.json();
-      if (data.ok) {
+      if (data.ok || data.status === "success") {
         contactForm.reset();
         alert("Message sent to TECHNEST support!");
       }
