@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNEST | Everyday Tech Accessories, Stands, Sleeves & Cables</title>
+  <meta name="description" content="Shop TECHNEST everyday tech accessories including phone stands, laptop sleeves, fast charging cables, extended mousepads, and device organizers with GCash checkout.">
+  <meta name="keywords" content="TECHNEST, phone stand, laptop sleeve, charging cable, mousepad, device organizer, GCash">
+  <link rel="canonical" href="https://your-technest-site.vercel.app/index.html">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "TECHNEST",
+    "description": "Everyday tech accessories including phone stands, laptop sleeves, charging cables, mousepads, and device organizers.",
+    "currenciesAccepted": "PHP",
+    "paymentAccepted": "GCash"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav-wrap">
+      <a href="/index.html" class="brand">TECHNEST</a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="active">Home</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <button class="btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Everyday Tech Accessories, Built Tidy</h1>
+      <p>Phone stands, protective laptop sleeves, 100W charging cables, extended mousepads, and smart device organizers—payable via GCash.</p>
+      <a href="/products.html" class="btn">Explore Accessories</a>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Featured Tech Gear</h2>
+      <div class="grid" id="featured-grid">
+        <p>Loading TECHNEST catalog...</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Customer Reviews</h2>
+      <div class="grid" id="reviews-grid" style="margin-bottom: 2rem;"></div>
+
+      <form class="card" id="review-form" style="padding: 1.4rem; max-width: 540px;">
+        <h3 style="margin-bottom: 0.9rem;">Write a Review</h3>
+        <div class="field">
+          <label>Name</label>
+          <input type="text" id="rev-name" required>
+        </div>
+        <div class="field">
+          <label>Rating</label>
+          <select id="rev-stars">
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Comment</label>
+          <textarea id="rev-text" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn">Submit Review</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>TECHNEST Cart</h3>
+      <button class="btn btn-outline" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-list" id="cart-list"></div>
+    <div>
+      <p style="font-size:1.15rem; font-weight:700; margin-bottom:0.85rem;">Total: <span id="cart-total">₱0.00</span></p>
+      <form onsubmit="checkoutWithGcash(event)">
+        <div class="field"><input type="text" id="cust-name" placeholder="Full Name" required></div>
+        <div class="field"><input type="email" id="cust-email" placeholder="Email Address" required></div>
+        <div class="field"><input type="tel" id="cust-phone" placeholder="GCash Mobile Number (09XXXXXXXXX)" required></div>
+        <div class="field"><input type="text" id="cust-address" placeholder="Delivery Address" required></div>
+        <button type="submit" class="btn btn-gcash" id="gcash-pay-btn">Pay with GCash</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="socials">
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p>&copy; 2026 TECHNEST. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ai-assistant.js"></script>
+</body>
+</html>
